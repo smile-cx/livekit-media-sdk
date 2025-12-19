@@ -15,8 +15,11 @@
 package g729
 
 /*
-#cgo CFLAGS: -I${SRCDIR}/../../bcg729/include
-#cgo LDFLAGS: -L${SRCDIR}/../../bcg729/src -lbcg729
+#cgo darwin CFLAGS: -I/opt/homebrew/include
+#cgo darwin LDFLAGS: -L/opt/homebrew/lib
+
+#cgo linux LDFLAGS: -lbcg729
+#cgo darwin LDFLAGS: -lbcg729
 
 #include <bcg729/encoder.h>
 #include <bcg729/decoder.h>
