@@ -32,6 +32,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"strconv"
 	"sync/atomic"
 	"unsafe"
 
@@ -55,17 +56,33 @@ var (
 	enableLogging = os.Getenv("LK_LOG_G729") == "true"
 )
 
+func getEnvAsInt(key string, fallback int) int {
+	valueStr, exists := os.LookupEnv(key)
+	
+	if !exists || valueStr == "" {
+		return fallback
+	}
+
+	valueInt, err := strconv.Atoi(valueStr)
+	if err != nil {
+		return fallback
+	}
+
+	return valueInt
+}
+
 func init() {
 	// Register G.729 Annex A codec
 	// Note: bcg729 library always implements G.729 Annex A (reduced complexity variant)
 	// The enableVAD parameter only controls Annex B (VAD/DTX), not the base algorithm
+	// Default priority is below the G711 codec (-20)
 	media.RegisterCodec(rtp.NewAudioCodec(media.CodecInfo{
 		SDPName:      SDPName,
 		SampleRate:   SampleRate,
 		RTPClockRate: SampleRate,
 		RTPDefType:   prtp.PayloadTypeG729,
 		RTPIsStatic:  true,
-		Priority:     -3,
+		Priority:     getEnvAsInt("LK_PRIORITY_G729", -30),
 		FileExt:      "g729",
 	}, Decode, Encode))
 }

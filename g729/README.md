@@ -109,6 +109,10 @@ export LK_LOG_G729=true
 - RTP payload type: 18 (static)
 - RTP clock rate: 8000 Hz
 
+### Priority
+- Default codec priority (-30) is below the G711 codec (-20)
+- Set the environment variable LK_PRIORITY_G729 to customize it
+
 ### Limitations
 - Only 8 kHz sample rate is supported (G.729 specification)
 - Mono audio only (single channel)
